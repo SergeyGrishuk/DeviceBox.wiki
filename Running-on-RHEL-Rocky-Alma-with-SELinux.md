@@ -1,0 +1,2 @@
+By default, DeviceBox container is unable to run on RHEL/Rocky/Alma distributions due to SELinux.
+To solve the issue and still be compatible with SELinux without turning it off (which is a BAD IDEA), DeviceBox comes with an SELinux policy which should be applied on the host to solve the issue. See the `selinux` directory for specific instructions.
