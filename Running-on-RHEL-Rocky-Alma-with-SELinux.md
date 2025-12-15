@@ -1,3 +1,5 @@
+## Overview
+
 By default, DeviceBox container is unable to run on RHEL/Rocky/Alma distributions due to SELinux.
 To solve the issue and still be compatible with SELinux without turning it off (which is a BAD IDEA), DeviceBox comes with an SELinux policy which should be applied on the host to solve the issue. See the `selinux` directory for specific instructions.
 
@@ -13,7 +15,12 @@ type=SYSCALL msg=audit(1765777154.589:1006): arch=c000003e syscall=10 success=no
 type=AVC msg=audit(1765777154.589:1006): avc:  denied  { execheap } for  pid=11436 comm="qemu-system-x86" scontext=system_u:system_r:spc_t:s0 tcontext=system_u:system_r:spc_t:s0 tclass=process permissive=0
 ```
 
-The message implies that the executable file at `/opt/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64` which is located in the DeviceBox container is not allowed to use the `execheap` system call. The supplied SELinux policy file located in the `selinux` directory solves the issue by allowing a process with a context of `spc_t` use the `execheap` system call.
+The message implies that the executable file at `/opt/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64` which is located in the DeviceBox container is not allowed to use the `execheap` system call.
+
+
+## Solution
+
+The supplied SELinux policy file located in the `selinux` directory solves the issue by allowing a process with a context of `spc_t` use the `execheap` system call.
 
 Bellow is the content of the `devicebox_heap.te` file with the new SELinux policy:
 
